@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiba Nahri - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #4A4E69;
+            --secondary: #9A8C98;
+            --accent: #C9ADA7;
+            --light-bg: #F2E9E4;
+            --dark-text: #22223B;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: #0d1b2a;
+            color: #e8eef7;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode header {
+            background: #1a2f45;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        header h1 span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            display: none;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--light-bg) 50%, var(--primary) 50%);
+            min-height: 90vh;
+            gap: 2rem;
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, #1a2f45 50%, #2d4a6f 50%);
+        }
+
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .hero-text p {
+            color: #b8c5d6;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-tag {
+            background: var(--secondary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .hero button {
+            padding: 0.9rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .hero button:hover {
+            background: var(--dark-text);
+        }
+
+        .hero img {
+            width: 320px;
+            height: 380px;
+            border-radius: 1rem;
+            border: 5px solid var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 1rem;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        body.dark-mode h2.section-title {
+            color: #a8d5ff;
+        }
+
+        .about {
+            background: var(--light-bg);
+        }
+
+        body.dark-mode .about {
+            background: #1a2f45;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        body.dark-mode .about p {
+            color: #b8c5d6;
+        }
+
+        .experience {
+            background: white;
+        }
+
+        body.dark-mode .experience {
+            background: #0d1b2a;
+        }
+
+        .experience p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        body.dark-mode .experience p {
+            color: #b8c5d6;
+        }
+
+        .experience strong {
+            color: var(--primary);
+        }
+
+        body.dark-mode .experience strong {
+            color: #a8d5ff;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .skill-category {
+            background: #0d1b2a;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        body.dark-mode .skill-category h3 {
+            color: #a8d5ff;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-items span {
+            background: var(--light-bg);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--secondary);
+        }
+
+        body.dark-mode .skill-items span {
+            background: #2d4a6f;
+            color: #a8d5ff;
+            border-color: #7eb3d4;
+        }
+
+        .projects {
+            background: var(--light-bg);
+        }
+
+        body.dark-mode .projects {
+            background: #1a2f45;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-left: 5px solid var(--secondary);
+        }
+
+        body.dark-mode .project-card {
+            background: #0d1b2a;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-image {
+            display: none;
+        }
+
+        body.dark-mode .project-image {
+            background: linear-gradient(135deg, #2d4a6f, #5a7a9e);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .project-content h3 {
+            color: #a8d5ff;
+        }
+
+        .project-content p {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        body.dark-mode .project-content p {
+            color: #b8c5d6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--light-bg);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid var(--secondary);
+            font-weight: 600;
+        }
+
+        body.dark-mode .tech-tag {
+            background: #2d4a6f;
+            color: #a8d5ff;
+            border-color: #7eb3d4;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        body.dark-mode .project-links a {
+            color: #a8d5ff;
+        }
+
+        .contact {
+            background: var(--dark-text);
+            color: white;
+            text-align: center;
+        }
+
+        body.dark-mode .contact {
+            background: #0d1b2a;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        body.dark-mode .contact p {
+            color: #7eb3d4;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .contact-form {
+            display: none;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.9rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        body.dark-mode .contact-form input,
+        body.dark-mode .contact-form textarea {
+            background: #2d4a6f;
+            color: #e8eef7;
+        }
+
+        .contact-form button {
+            padding: 0.9rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: var(--accent);
+        }
+
+        body.dark-mode .contact-form button {
+            background: #7eb3d4;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hiba <span>Nahri</span></h1>
+        <nav>
+            <a href="#about">À propos</a>
+            <a href="#skills">Compétences</a>
+            <a href="#experience">Expérience</a>
+            <a href="#projects">Projets</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" onclick="toggleTheme()" style="display: none;"></button>
+    </header>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h2>Bonjour, Je suis</h2>
+            <h1>Hiba Nahri</h1>
+            <p>Future ingénieure DevOps et Cloud</p>
+            <p style="font-size: 1rem; color: var(--secondary); margin-bottom: 1.5rem;">Élève ingénieure en Réseaux et Télécommunications à l'ENSA Tétouan</p>
+            <div class="skills">
+                <span class="skill-tag">DevOps</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">Infrastructure as Code</span>
+                <span class="skill-tag">Architecture Cloud</span>
+            </div>
+            <a href="#projects"><button>Voir mes projets</button></a>
+        </div>
+        <img src="profile.jpg" alt="Hiba Nahri" />
+    </div>
+
+    <section id="about" class="about">
+        <h2 class="section-title">À propos</h2>
+        
+        <p>Je suis Hiba Nahri, élève ingénieure en dernière année en Réseaux et Télécommunications à l'ENSA Tétouan, avec une spécialisation que je souhaite poursuivre en DevOps et Cloud.</p>
+        
+        <p>Mon parcours m'a permis de construire des bases solides dans plusieurs domaines de l'informatique, des réseaux et des infrastructures au développement, à la sécurité et à l'intelligence artificielle. Cette polyvalence me permet d'avoir une vision globale des systèmes, de comprendre les enjeux d'un projet dans son ensemble et de m'adapter à des problématiques variées.</p>
+        
+        <p>Aujourd'hui, j'ai choisi de concentrer mes compétences et mon évolution professionnelle sur le Cloud et le DevOps, des domaines qui correspondent à mon intérêt pour l'automatisation, la conception d'infrastructures et l'amélioration continue.</p>
+        
+        <p>Sérieuse, rigoureuse, curieuse et autonome, j'aborde chaque projet avec l'envie de comprendre, d'apprendre et d'apporter une réelle valeur. Je ne me limite pas à ce que je connais déjà : j'aime explorer de nouveaux domaines, relever des défis et transformer mes connaissances en solutions concrètes.</p>
+        
+        <p><strong>Je recherche un stage PFE de 6 mois en DevOps et Cloud à partir de février 2027, partout au Maroc.</strong></p>
+    </section>
+
+    <section id="skills" class="experience">
+        <h2 class="section-title">Compétences techniques</h2>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Cloud et Infrastructure as Code</h3>
+                <div class="skill-items">
+                    <span>AWS</span>
+                    <span>Terraform</span>
+                    <span>Ansible</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Conteneurs et Orchestration</h3>
+                <div class="skill-items">
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                    <span>k3s</span>
+                    <span>OpenShift Virtualization</span>
+                    <span>KubeVirt</span>
+                    <span>Helm</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>CI/CD et DevOps</h3>
+                <div class="skill-items">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>GitHub Actions</span>
+                    <span>GitLab</span>
+                    <span>Automatisation Pipeline</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Supervision et Monitoring</h3>
+                <div class="skill-items">
+                    <span>Prometheus</span>
+                    <span>Grafana</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Langages de Programmation</h3>
+                <div class="skill-items">
+                    <span>Python</span>
+                    <span>Java</span>
+                    <span>C++</span>
+                    <span>C</span>
+                    <span>JavaScript</span>
+                    <span>Bash</span>
+                    <span>PowerShell</span>
+                    <span>YAML</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Web et Backend</h3>
+                <div class="skill-items">
+                    <span>Flask</span>
+                    <span>Node.js</span>
+                    <span>HTML/CSS</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Apprentissage Automatique et Data Science</h3>
+                <div class="skill-items">
+                    <span>TensorFlow</span>
+                    <span>XGBoost</span>
+                    <span>Scikit-learn</span>
+                    <span>Pandas</span>
+                    <span>NumPy</span>
+                    <span>LSTM</span>
+                    <span>CNN</span>
+                    <span>ARIMA</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Bases de données</h3>
+                <div class="skill-items">
+                    <span>MySQL</span>
+                    <span>Oracle Database</span>
+                    <span>PL/SQL</span>
+                    <span>JDBC</span>
+                    <span>SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Réseaux et Sécurité</h3>
+                <div class="skill-items">
+                    <span>TCP/IP</span>
+                    <span>LAN/WAN</span>
+                    <span>VLAN</span>
+                    <span>Routage (OSPF, EIGRP, BGP)</span>
+                    <span>DNS</span>
+                    <span>DHCP</span>
+                    <span>NAT</span>
+                    <span>VPN</span>
+                    <span>Pare-feu</span>
+                    <span>RSA</span>
+                    <span>AES</span>
+                    <span>SHA-256</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Systèmes et Linux</h3>
+                <div class="skill-items">
+                    <span>Administration Linux</span>
+                    <span>Windows</span>
+                    <span>Shell Scripting</span>
+                    <span>Administration Système</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(74, 78, 105, 0.1); border-radius: 0.5rem;">
+            <p><strong>Langues:</strong> Français (Intermédiaire avancé) | Anglais (Avancé) | Espagnol (Débutant)</p>
+            <p style="margin-top: 0.5rem;"><strong>Soft Skills:</strong> Communication, Autonomie, Travail en équipe, Adaptabilité, Rigueur, Curiosité</p>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <h2 class="section-title">Expérience Professionnelle</h2>
+        
+        <h3 style="color: var(--primary); margin-top: 2rem; margin-bottom: 1rem; font-size: 1.3rem;">Ingénieur DevOps (Stage)</h3>
+        <p><strong>Entreprise:</strong> Cires Technologies, Tanger, Maroc</p>
+        <p><strong>Dates:</strong> Août à septembre 2026</p>
+        <p><strong>Description:</strong> Stage de fin d'année focalisé sur l'infrastructure as code et l'automatisation du déploiement Kubernetes sur OpenShift Virtualization.</p>
+        
+        <p style="margin-top: 1.5rem;"><strong>Responsabilités clés:</strong></p>
+        <ul style="margin-left: 2rem; margin-bottom: 1.5rem; color: var(--secondary);">
+            <li>Conception d'une solution IaC avec Terraform pour créer des VM sur OpenShift Virtualization</li>
+            <li>Automatisation du déploiement d'un cluster Kubernetes (maître et workers) avec Terraform et Ansible</li>
+            <li>Développement de modules Terraform réutilisables</li>
+            <li>Tests de validation des VM</li>
+            <li>Supervision des ressources déployées</li>
+            <li>Documentation de l'architecture</li>
+        </ul>
+
+        <p><strong>Technologies:</strong> Terraform, Kubernetes, OpenShift Virtualization, KubeVirt, Ansible, Linux, YAML</p>
+        <p><strong>Accomplissement:</strong> Réduction du provisionnement manuel.</p>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2 class="section-title">Projets principaux</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Cluster Kubernetes sur OpenShift</h3>
+                    <p>Création et gestion d'un cluster Kubernetes 2 nœuds avec infrastructure as code, automatisation avec Terraform et Ansible, et supervision en temps réel.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Terraform</span>
+                        <span class="tech-tag">OpenShift</span>
+                        <span class="tech-tag">k3s</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Ansible</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/openshift-k8s-lab" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Système de Prédiction de Température IIoT</h3>
+                    <p>Plateforme web de suivi et de prédiction de température industrielle avec 97 000+ points de données, alertes automatiques et modèles ML avancés. Meilleur modèle XGBoost (RMSE: 0,545).</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">XGBoost</span>
+                        <span class="tech-tag">LSTM</span>
+                        <span class="tech-tag">ARIMA</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/Temperature-Intelligence-Platform" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>ChriOnline, plateforme e-commerce sécurisée</h3>
+                    <p>Application client-serveur de bureau avec chiffrement de bout en bout (RSA-2048 et AES-256-GCM). Projet réalisé en équipe de 3.</p>
+                    <p style="font-size: 0.95rem; color: var(--secondary); font-style: italic; margin-bottom: 1rem;"><strong>Ma contribution:</strong> Handshake RSA : génération et échange des clés, validation des nonces et tests contre le rejeu.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">JavaFX</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Maven</span>
+                        <span class="tech-tag">RSA</span>
+                        <span class="tech-tag">AES-256-GCM</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/ChriOnline" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Pipeline CI/CD Automatisé</h3>
+                    <p>Pipeline d'automatisation pour déploiement continu du portfolio sur GitHub Pages.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">GitHub Actions</span>
+                        <span class="tech-tag">CI/CD</span>
+                        <span class="tech-tag">GitHub Pages</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/ci-cd-webapp" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Implémentation QAM</h3>
+                    <p>Conception et implémentation du schéma de modulation Quadrature Amplitude Modulation pour le traitement de signaux.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Traitement de Signaux</span>
+                        <span class="tech-tag">Modulation</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/QAM-Conception-and-Implementation" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Analyse de Couverture Wi-Fi</h3>
+                    <p>Analyse complète de la couverture Wi-Fi et optimisation des performances réseau avec focus sur la qualité du signal.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">NetSpot</span>
+                        <span class="tech-tag">Réseaux</span>
+                        <span class="tech-tag">Analyse de Performance</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/hibanahri/Etude-sur-NETSPOT" target="_blank">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title" style="color: white; border-bottom-color: var(--accent);">Me contacter</h2>
+        <p>Passionnée par la création de solutions d'infrastructure modernes et scalables. Ouverte à de nouvelles opportunités et toujours heureuse de collaborer.</p>
+        <div class="social-links">
+            <a href="mailto:hibanahri264@gmail.com" title="Courriel"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/hiba-nahri" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/hibanahri" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <p>
+            <strong>Email:</strong> <a href="mailto:hibanahri264@gmail.com" style="color: var(--accent); text-decoration: none;">hibanahri264@gmail.com</a><br>
+            <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/hiba-nahri" target="_blank" style="color: var(--accent); text-decoration: none;">linkedin.com/in/hiba-nahri</a><br>
+            <strong>GitHub:</strong> <a href="https://github.com/hibanahri" target="_blank" style="color: var(--accent); text-decoration: none;">github.com/hibanahri</a>
+        </p>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? 'Soleil' : 'Lune';
+        }
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            updateThemeButton();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
