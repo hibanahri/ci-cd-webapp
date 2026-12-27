@@ -224,6 +224,11 @@
             color: #a8d5ff;
         }
 
+        body.dark-mode #certifications div > div {
+            background: #0d1b2a;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -486,6 +491,7 @@
         <nav>
             <a href="#about">À propos</a>
             <a href="#skills">Compétences</a>
+            <a href="#certifications">Certifications</a>
             <a href="#experience">Expérience</a>
             <a href="#projects">Projets</a>
             <a href="#contact">Contact</a>
@@ -648,6 +654,27 @@
         <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(74, 78, 105, 0.1); border-radius: 0.5rem;">
             <p><strong>Langues:</strong> Français (Intermédiaire avancé) | Anglais (Avancé) | Espagnol (Débutant)</p>
             <p style="margin-top: 0.5rem;"><strong>Soft Skills:</strong> Communication, Autonomie, Travail en équipe, Adaptabilité, Rigueur, Curiosité</p>
+        </div>
+    </section>
+
+    <section id="certifications" class="experience">
+        <h2 class="section-title">Certifications</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <div style="padding: 1.5rem; background: white; border-radius: 0.8rem; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); border-left: 4px solid var(--secondary);">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h3>
+                <p style="color: var(--secondary); font-weight: 600;">2026</p>
+            </div>
+
+            <div style="padding: 1.5rem; background: white; border-radius: 0.8rem; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); border-left: 4px solid var(--secondary);">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">AWS Certified Cloud Practitioner</h3>
+                <p style="color: var(--secondary); font-weight: 600;">En cours</p>
+            </div>
+
+            <div style="padding: 1.5rem; background: white; border-radius: 0.8rem; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); border-left: 4px solid var(--secondary);">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">HashiCorp Certified: Terraform Associate (004)</h3>
+                <p style="color: var(--secondary); font-weight: 600;">En cours</p>
+            </div>
         </div>
     </section>
 
